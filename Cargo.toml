@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [".", "crates/uer-recomp", "crates/uer-aa", "crates/uer-pak-codec"]
+
+[package]
+name = "uerdecomp"
+version = "0.1.0"
+edition = "2024"
+description = "Blitz3D (ZiYueCommentary fork) 1111 decompiler & Vulkan 1.4 runtime"
+
+[features]
+default = ["aot-compiler", "decompiler"]
+aot-compiler = ["dep:uer-recomp", "decompiler"]
+decompiler = ["dep:iced-x86"]
+
+[lib]
+name = "uerdecomp"
+path = "src/lib.rs"
+
+[[bin]]
+name = "uerdecomp"
+path = "src/main.rs"
+required-features = ["decompiler"]
+
+[[bin]]
+name = "uer-launcher"
+path = "src/bin/uer-launcher.rs"
+
+[dependencies]
+iced-x86 = { version = "1.21", default-features = false, features = ["std", "decoder", "intel", "instr_info", "op_code_info"], optional = true }
+ash = "0.38"
+winit = "0.30"
+raw-window-handle = "0.6"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "tga", "dds"] }
+serde_json = "1.0"
+meshopt = "0.7"
+cpal = "0.15"
+symphonia = { version = "0.5", default-features = false, features = ["ogg", "vorbis", "wav", "pcm", "mp3", "isomp4"] }
+fontdue = "0.9"
+uer-recomp = { path = "crates/uer-recomp", optional = true }
+uer-aa = { path = "crates/uer-aa" }
+uer-pak-codec = { path = "crates/uer-pak-codec" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

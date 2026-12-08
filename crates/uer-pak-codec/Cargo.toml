@@ -1,0 +1,11 @@
+[package]
+name = "uer-pak-codec"
+version = "0.1.0"
+edition = "2024"
+description = "Statically-linked compression codecs (ZXC, Zstd, LZ4) for .uerpak containers"
+
+[dependencies]
+zstd = { version = "0.13", default-features = false }
+
+[build-dependencies]
+cc = "1.1"

@@ -1,0 +1,20 @@
+*.bin
+
+# IDA
+*.id0
+*.id1
+*.nam
+*.til
+*.i64
+
+*.o
+/a.out
+
+# Rust & CUDA
+/target/
+cuda/evil_crack
+cuda/*.ckpt
+cuda/*.ckpt.tmp
+cuda/*.inl
+cuda/*.txt
+/.cache/

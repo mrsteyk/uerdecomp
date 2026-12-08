@@ -1,0 +1,8 @@
+[package]
+name = "uer-recomp"
+version = "0.1.0"
+edition = "2024"
+description = "Blitz3D 1111 SSA IR optimizer and LLVM (inkwell + TBAA) cached AoT recompiler"
+
+[dependencies]
+inkwell = { version = "0.11", default-features = false, features = ["llvm21-1", "target-x86"] }

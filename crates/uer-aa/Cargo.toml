@@ -1,0 +1,5 @@
+[package]
+name = "uer-aa"
+version = "0.1.0"
+edition = "2024"
+description = "FXAA 3.11 (PS + MiniEngine CS) and SMAA 1x (PS + CS) Slang SPIR-V shaders and LUTs"
